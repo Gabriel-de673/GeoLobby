@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoLobby — ფილმები, ანიმეები და სერიალები</title>
+<meta name="description" content="GeoLobby — ქართული კინოდარბაზი: ფილმები, ანიმეები, ანიმაციები და სერიალები. უყურე, შეაფასე და დაწერე კომენტარი.">
+<meta property="og:title" content="GeoLobby — ფილმები, ანიმეები და სერიალები">
+<meta property="og:description" content="ქართული კინოდარბაზი: უყურე, შეაფასე და დაწერე კომენტარი.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#061519">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Noto+Sans+Georgian:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#061519;--panel:#0c252b;--panel2:#113139;--line:#1a3c44;--velvet:#0f4c55;--velvet2:#0a3036;--ink:#eef6f4;--mute:#9db8b5;--bulb:#ffe2a3;--gold:#ffd27a;--heart:#ff6f6f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+img{max-width:100%}
+.logo{font-family:Limelight,Georgia,serif;font-size:28px;color:var(--bulb);white-space:nowrap}
+header.top{display:flex;align-items:center;gap:12px;padding:12px max(4vw,16px);background:#04100f;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill[aria-expanded=true]{background:var(--velvet);border-color:var(--mute)}
+.icon{width:44px;padding:0;justify-content:center}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:0 16px;max-width:520px}
+.search input{flex:1;background:none;border:0;height:44px;font-size:16px;outline:none}
+.search svg{flex:none;opacity:.7}
+.acct-btn{background:var(--gold);color:#2b1b00;border:0;font-weight:700}
+.gpanel{position:sticky;top:69px;z-index:4;background:#071c20;border-bottom:1px solid var(--line);padding:18px max(4vw,16px) 22px}
+.gpanel[hidden]{display:none}
+.gpanel div{display:flex;flex-wrap:wrap;gap:8px;max-width:1340px;margin:0 auto}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px}
+.chip small{color:var(--mute);font-size:13px}
+.chip[aria-pressed=true]{background:var(--gold);color:#2b1b00;border-color:var(--gold)}
+.chip[aria-pressed=true] small{color:#5a4210}
+:root,:root[data-lang=ka]{--c1:#c8182f;--c2:#6e0817;--cd:#3f040c;--ch:#ff6b7f;--stage:#3d0711}
+:root[data-lang=en]{--c1:#16707c;--c2:#083a41;--cd:#042a2f;--ch:#3fb3bf;--stage:#0a3036}
+:root[data-lang=ru]{--c1:#2c52b4;--c2:#0f2259;--cd:#081536;--ch:#7b98ea;--stage:#0d1d45}
+.drape{position:absolute;top:0;bottom:0;width:51%;z-index:3;background:repeating-linear-gradient(90deg,var(--c2) 0,var(--c1) 3.5%,var(--ch) 4.2%,var(--c1) 5%,var(--c2) 8%,var(--cd) 9%,var(--c2) 10%);border-bottom:10px solid var(--gold);pointer-events:none}
+.drape.l{left:0}.drape.r{right:0}
+.drape.go.l{animation:openL 1.9s cubic-bezier(.6,0,.25,1) .35s forwards}
+.drape.go.r{animation:openR 1.9s cubic-bezier(.6,0,.25,1) .35s forwards}
+@keyframes openL{to{transform:translateX(-101%)}}
+@keyframes openR{to{transform:translateX(101%)}}
+@media (prefers-reduced-motion:reduce){.drape{display:none}}
+.hero{position:relative;background:var(--stage);transition:background .6s;overflow:hidden;min-height:330px;display:flex;align-items:center;justify-content:center;padding:56px max(12vw,90px) 48px}
+.hero .curtain{position:absolute;top:0;bottom:0;width:min(16vw,170px);height:100%}
+.hero .curtain.l{left:0}.hero .curtain.r{right:0;transform:scaleX(-1)}
+.bulbs{position:absolute;left:0;right:0;top:14px;display:flex;justify-content:space-around;padding:0 18vw}
+.bulbs i{width:10px;height:10px;border-radius:50%;background:var(--bulb)}
+@media (prefers-reduced-motion:no-preference){.bulbs i:nth-child(odd){animation:blink 1.6s steps(1) infinite}}
+@keyframes blink{50%{background:#5e6b5a}}
+.screen{position:relative;z-index:1;width:100%;max-width:760px;text-align:center}
+.screen h1{font-family:Limelight,Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:0 0 12px}
+.screen p{margin:0 auto 20px;max-width:52ch;color:#d3e6e2}
+.feat{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:center;text-align:left}
+.feat .poster{box-shadow:0 18px 40px #0009}
+.screen .ftitle{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 12px;font-size:clamp(28px,4.4vw,46px)}
+.feat h1{font-size:clamp(28px,4.4vw,46px)}
+.tag{display:inline-block;font-size:13px;color:var(--gold);margin-bottom:6px}
+.btn{background:var(--gold);color:#2b1b00;border:0;border-radius:10px;min-height:46px;padding:0 22px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #ffffff40}
+.btn:disabled{opacity:.6}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:32px;max-width:1340px;margin:0 auto;padding:32px max(4vw,16px) 56px}
+.shelf{margin-bottom:34px}
+.shelf h2,.main-h{font-size:22px;font-weight:500;margin:0 0 14px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.shelf h2 small,.main-h small{font-size:14px;color:var(--mute);font-weight:400}
+.row-scroll{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:16px;overflow-x:auto;padding-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.card .poster{transition:transform .15s}
+.card:hover .poster{transform:translateY(-3px)}
+.poster{width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:14px;background:var(--panel)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster .pt{position:relative;font-family:Limelight,Georgia,serif;font-size:20px;line-height:1.1;color:#fff;text-shadow:0 2px 10px #0008}
+.poster .rank{position:absolute;top:8px;left:10px;font-family:Limelight,Georgia,serif;font-size:34px;color:var(--gold);text-shadow:0 2px 8px #000a}
+.bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:#0008}.bar i{display:block;height:100%;background:var(--gold)}
+.card b{font-weight:500;font-size:15px;line-height:1.3}
+.card span{font-size:13px;color:var(--mute)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:40px 24px;text-align:center;color:var(--mute)}
+.empty strong{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.acct{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box:empty{display:none}
+.box h3{font-size:15px;font-weight:500;margin:0 0 12px;color:var(--mute)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--velvet);display:grid;place-items:center;font-weight:700;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.who b{display:block;font-weight:500}
+.who small{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;font-size:13px;color:var(--mute)}
+.stats b{display:block;font-size:22px;color:var(--ink)}
+.box .btn{width:100%;margin-top:14px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.badges{display:grid;gap:10px}
+.bd{display:flex;gap:10px;align-items:center}
+.bd i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none;background:var(--panel2);border:1px solid var(--line)}
+.bd.on i{background:var(--gold);color:#2b1b00;border-color:var(--gold)}
+.bd b{font-weight:500;font-size:14px;display:block}
+.bd small{font-size:12px;color:var(--mute)}
+.bd:not(.on){opacity:.7}
+dialog{background:#081d22;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog.sm{width:min(460px,calc(100vw - 24px))}
+dialog::backdrop{background:#000c}
+.dlg{padding:24px;display:flex;flex-direction:column;gap:16px}
+.dlg-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-h h3{font-family:Limelight,Georgia,serif;font-weight:400;font-size:30px;line-height:1.1;margin:0}
+.x{background:var(--panel);border:0;border-radius:50%;width:44px;height:44px;flex:none;font-size:20px}
+.player{aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:var(--mute);text-align:center;padding:0}
+.player video,.player iframe{width:100%;height:100%;border:0}
+.meta{color:var(--mute);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tog{background:var(--panel);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.tog[aria-pressed=true]{background:var(--panel2);border-color:var(--gold)}
+#likeBtn[aria-pressed=true] svg{fill:var(--heart);stroke:var(--heart)}
+.stars{display:inline-flex;align-items:center;gap:2px}
+.stars button{background:none;border:0;width:36px;height:44px;font-size:26px;color:#3d5a5f;padding:0}
+.stars button.on{color:var(--gold)}
+.eps{display:flex;flex-wrap:wrap;gap:8px}
+.ep{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 12px;text-align:left;font-size:14px}
+.ep[aria-pressed=true]{border-color:var(--gold);background:var(--panel2)}
+.cm{display:flex;flex-direction:column;gap:12px}
+.cm-item{display:flex;gap:10px}
+.cm-item .av{width:34px;height:34px;font-size:13px}
+.cm-item b{font-weight:500;font-size:14px}
+.cm-item p{margin:2px 0 0;font-size:15px;overflow-wrap:anywhere}
+.cm-item small{color:var(--mute);font-size:12px;margin-left:6px}
+form.f{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input[type=text],input[type=url],input[type=number],input[type=search],select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;color:var(--ink)}
+.search input{border:0;padding:0;background:none}
+textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.main-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#sort{width:auto;min-width:180px}
+.pbadges{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pbadges span{background:#000b;border-radius:6px;font-size:12px;padding:2px 7px;color:#fff}
+.pbadges .age{background:var(--gold);color:#2b1b00;font-weight:700}
+.shelf h2 .x2{margin-left:auto;background:none;border:1px solid var(--line);border-radius:8px;min-height:36px;padding:0 10px;color:var(--mute);font-size:13px}
+.cm-item .acts{display:flex;gap:4px;margin-top:2px}
+.cm-item .acts button{background:none;border:0;color:var(--mute);font-size:13px;min-height:32px;padding:0 8px 0 0}
+.cm-item .acts button[aria-pressed=true]{color:var(--heart)}
+.replies{margin:8px 0 0;padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.replyto{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--panel2);border-radius:999px;padding:4px 6px 4px 12px}
+.replyto button{background:none;border:0;width:28px;height:28px}
+.admin-tools{display:grid;gap:12px}
+footer.site{border-top:1px solid var(--line);padding:24px max(4vw,16px) 40px;color:var(--mute);font-size:13px;text-align:center}
+footer.site p{max-width:70ch;margin:0 auto 6px}
+.err{color:var(--heart);font-size:14px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:52px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--gold);color:#2b1b00;border-color:var(--gold)}
+.sub{border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.acct{flex-direction:row;flex-wrap:wrap}.acct>*{flex:1 1 280px}}
+@media (max-width:720px){
+ .feat{grid-template-columns:110px minmax(0,1fr);gap:16px}
+ .hero{padding:52px 56px 40px}
+ .logo{font-size:22px}
+ .two,.three{grid-template-columns:minmax(0,1fr)}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+ .row-scroll{grid-auto-columns:130px}
+ .gtxt,.atxt{display:none}
+ .gpanel{top:auto;position:relative}
+}
+@media (max-width:520px){header.top{flex-wrap:wrap}.search{order:5;flex-basis:100%;max-width:none}.logo{margin-right:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">GeoLobby</div>
+  <button class="pill" id="gBtn" aria-expanded="false" aria-controls="gpanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="gtxt" data-t="genres">ჟანრები</span><span id="gCur"></span></button>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" data-tp="search"></label>
+  <button class="pill icon" id="setBtn" data-ta="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <button class="pill acct-btn" id="acctTop"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="atxt" data-t="account">ჩემი ანგარიში</span></button>
+</header>
+<nav class="gpanel" id="gpanel" hidden><div id="genres"></div></nav>
+
+<section class="hero">
+  <svg class="curtain l" viewBox="0 0 170 400" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="cv" x1="0" x2="1"><stop offset="0" style="stop-color:var(--c1)"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></defs>
+    <path d="M0 0H170C150 90 120 150 128 260C134 330 110 370 96 400H0Z" fill="url(#cv)"/>
+    <path d="M30 0C40 120 26 260 40 400M72 0C86 120 66 260 74 400M110 0C118 80 100 170 104 260" style="stroke:var(--cd)" stroke-width="6" fill="none" opacity=".6"/>
+    <path d="M18 0C26 120 14 260 24 400M56 0C66 120 50 260 58 400" style="stroke:var(--ch)" stroke-width="3" fill="none" opacity=".35"/>
+    <path d="M128 260C134 300 122 340 110 360" stroke="#ffd27a" stroke-width="4" fill="none"/>
+  </svg>
+  <svg class="curtain r" viewBox="0 0 170 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H170C150 90 120 150 128 260C134 330 110 370 96 400H0Z" fill="url(#cv)"/>
+    <path d="M30 0C40 120 26 260 40 400M72 0C86 120 66 260 74 400M110 0C118 80 100 170 104 260" style="stroke:var(--cd)" stroke-width="6" fill="none" opacity=".6"/>
+    <path d="M18 0C26 120 14 260 24 400M56 0C66 120 50 260 58 400" style="stroke:var(--ch)" stroke-width="3" fill="none" opacity=".35"/>
+    <path d="M128 260C134 300 122 340 110 360" stroke="#ffd27a" stroke-width="4" fill="none"/>
+  </svg>
+  <div class="drape l" aria-hidden="true"></div><div class="drape r" aria-hidden="true"></div>
+  <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="screen" id="screen"><h1>GeoLobby</h1></div>
+</section>
+
+<div class="layout">
+  <main>
+    <div id="shelves"></div>
+    <div class="main-bar"><h2 class="main-h"><span id="listTitle"></span><small id="listCount"></small></h2><select id="sort" data-ta="sortBy"></select></div>
+    <div class="grid" id="grid"></div>
+  </main>
+  <aside class="acct" id="acct">
+    <div class="box" id="acctBox"></div>
+    <div class="box" id="badgeBox"></div>
+  </aside>
+</div>
+
+<footer class="site"><p data-t="footer"></p><p>© GeoLobby</p></footer>
+
+<dialog id="movieDlg"><div class="dlg" id="movieBody"></div></dialog>
+
+<dialog id="setDlg" class="sm">
+  <div class="dlg">
+    <div class="dlg-h"><h3 data-t="settings">პარამეტრები</h3><button class="x" data-close data-ta="close">✕</button></div>
+    <div><p class="meta" style="margin:0 0 10px" data-t="language">საიტის ენა</p>
+    <div class="seg" style="grid-template-columns:1fr 1fr 1fr"><button data-lang="ka">ქართული</button><button data-lang="en">English</button><button data-lang="ru">Русский</button></div></div>
+    <p class="note" data-t="langNote">ენა შენს ანგარიშზე შეინახება.</p>
+  </div>
+</dialog>
+
+<dialog id="upDlg">
+  <div class="dlg">
+    <div class="dlg-h"><h3 data-t="upload">ფილმის ატვირთვა</h3><button class="x" data-close data-ta="close">✕</button></div>
+    <form class="f" id="upForm">
+      <div class="seg" id="kindSeg"><button type="button" data-kind="film" aria-pressed="true" data-t="kFilm">ფილმი</button><button type="button" data-kind="series" aria-pressed="false" data-t="kSeries">სერიალი ან ანიმე სერიებით</button></div>
+      <div class="two">
+        <label><span data-t="fTitle">სახელი</span><input type="text" id="fTitle" maxlength="80"></label>
+        <label><span data-t="fYear">წელი</span><input type="number" id="fYear" min="1890" max="2100" placeholder="2026"></label>
+      </div>
+      <div class="two"><label><span data-t="fGenre">ჟანრი</span><select id="fGenre"></select></label><label><span data-t="fAge">ასაკი</span><select id="fAge"><option value="">—</option><option>0+</option><option>6+</option><option>12+</option><option>16+</option><option>18+</option></select></label></div>
+      <label><span data-t="fDesc">აღწერა</span><textarea id="fDesc" maxlength="600"></textarea></label>
+      <label><span data-t="fPoster">პოსტერი (სურათი)</span><input type="file" id="fPoster" accept="image/*"></label>
+      <div id="filmOnly" style="display:grid;gap:14px">
+        <label><span data-t="fVideo">ვიდეო ფაილი (50 მბ-მდე)</span><input type="file" id="fVideo" accept="video/*"></label>
+        <label><span data-t="fYt">ან YouTube-ის ლინკი (მაგალითად, ოფიციალური თრეილერი)</span><input type="url" id="fYt" placeholder="https://www.youtube.com/watch?v=…"></label>
+        <div class="two"><label><span data-t="fSub">სუბტიტრები (.srt ან .vtt)</span><input type="file" id="fSub" accept=".srt,.vtt"></label><label><span data-t="fSubLang">სუბტიტრების ენა</span><select id="fSubLang"><option value="ka">ქართული</option><option value="en">English</option><option value="ru">Русский</option></select></label></div>
+      </div>
+      <p class="note" id="seriesNote" hidden data-t="seriesNote">სერიებს დაამატებ სერიალის გვერდიდან, მისი შექმნის შემდეგ.</p>
+      <p class="err" id="fErr"></p>
+      <button class="btn" id="fSave" type="submit" data-t="uploadBtn">ატვირთვა</button>
+    </form>
+  </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
